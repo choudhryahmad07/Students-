@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Govt. Islamia Graduate College, Gujranwala
+  </title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172033;
+    }
+
+    .header {
+      background: #123b2a;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+
+    .container {
+      width: 94%;
+      max-width: 1000px;
+      margin: 25px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 5px 0 20px;
+      color: #123b2a;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #123b2a;
+    }
+
+    .percentage {
+      background: #eef7f1;
+      font-weight: bold;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      background: #123b2a;
+      color: white;
+    }
+
+    .submit-btn:hover {
+      opacity: .9;
+    }
+
+    .admin-btn {
+      background: #334155;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .logout-btn {
+      background: #991b1b;
+      color: white;
+    }
+
+    .download-btn {
+      background: #14532d;
+      color: white;
+    }
+
+    .danger {
+      background: #b91c1c;
+      color: white;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .success {
+      display: none;
+      padding: 13px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .error {
+      display: none;
+      padding: 13px;
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .admin {
+      display: none;
+    }
+
+    .login {
+      display: none;
+    }
+
+    .login input {
+      margin-bottom: 10px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      flex: 1;
+      background: #eef7f1;
+      padding: 18px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: #123b2a;
+    }
+
+    .search {
+      margin-bottom: 15px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1200px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: #123b2a;
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    @media(max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        flex-direction: column;
+      }
+
+      .header h1 {
+        font-size: 19px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Govt. Islamia Graduate College, Gujranwala</h1>
+  <p>Student Information & Record Submission System</p>
+</div>
+
+<div class="container">
+
+  <!-- STUDENT FORM -->
+  <div class="card" id="studentCard">
+
+    <div class="section-title">
+      Student Information
+    </div>
+
+    <form id="studentForm">
+
+      <div class="grid">
+
+        <div class="field">
+          <label>Student Name *</label>
+          <input id="name" required>
+        </div>
+
+        <div class="field">
+          <label>College Roll Number *</label>
+          <input id="collegeRoll" required>
+        </div>
+
+        <div class="field">
+          <label>Matric Roll Number *</label>
+          <input id="matricRoll" required>
+        </div>
+
+        <div class="field">
+          <label>Matric Total Marks *</label>
+          <input id="matricTotal"
+                 type="number"
+                 min="1"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Matric Obtained Marks *</label>
+          <input id="matricObtained"
+                 type="number"
+                 min="0"
+                 required
+                 oninput="calculateMatric()">
+        </div>
+
+        <div class="field">
+          <label>Matric Percentage</label>
+          <input id="matricPercentage"
+                 class="percentage"
+                 readonly>
+        </div>
+
+        <div class="field">
+          <label>Inter Roll Number *</label>
+          <input id="interRoll" required>
+        </div>
+
+        <div class="field">
+          <label>Inter Total Marks *</label>
+          <input id="interTotal"
+                 type="number"
+                 min="1"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Inter Obtained Marks *</label>
+          <input id="interObtained"
+                 type="number"
+                 min="0"
+                 required
+                 oninput="calculateInter()">
+        </div>
+
+        <div class="field">
+          <label>Inter Percentage</label>
+          <input id="interPercentage"
+                 class="percentage"
+                 readonly>
+        </div>
+
+      </div>
+
+      <button class="submit-btn"
+              type="submit"
+              id="submitBtn">
+        Submit Student Record
+      </button>
+
+    </form>
+
+    <div class="success" id="success"></div>
+    <div class="error" id="error"></div>
+
+  </div>
+
+  <!-- ADMIN BUTTON -->
+  <div class="card" id="adminButtonCard">
+    <button class="admin-btn"
+            onclick="showLogin()">
+      🔐 Admin Dashboard
+    </button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card login" id="loginCard">
+
+    <div class="section-title">
+      Admin Login
+    </div>
+
+    <input type="password"
+           id="adminPassword"
+           placeholder="Enter admin password">
+
+    <button class="admin-btn"
+            onclick="loginAdmin()">
+      Login
+    </button>
+
+    <div class="error" id="loginError"></div>
+
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div class="admin" id="adminPanel">
+
+    <div class="card">
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        flex-wrap:wrap;
+      ">
+
+        <div class="section-title">
+          Admin Dashboard
+        </div>
+
+        <div>
+          <button class="download-btn"
+                  onclick="downloadCSV()">
+            Download CSV
+          </button>
+
+          <button class="logout-btn"
+                  onclick="logoutAdmin()">
+            Logout
+          </button>
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong id="totalStudents">0</strong>
+          Total Students
+        </div>
+
+      </div>
+
+      <input class="search"
+             id="search"
+             placeholder="Search by name or roll number..."
+             oninput="filterStudents()">
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>College Roll</th>
+              <th>Matric Roll</th>
+              <th>Matric Marks</th>
+              <th>Matric %</th>
+              <th>Inter Roll</th>
+              <th>Inter Marks</th>
+              <th>Inter %</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  Govt. Islamia Graduate College, Gujranwala
+</div>
+
+
+<script>
+
+let adminPassword = "";
+let students = [];
+
+function calculateMatric() {
+
+  const total =
+    Number(document.getElementById("matricTotal").value);
+
+  const obtained =
+    Number(document.getElementById("matricObtained").value);
+
+  if (total > 0 && obtained >= 0 && obtained <= total) {
+
+    document.getElementById("matricPercentage").value =
+      ((obtained / total) * 100).toFixed(2) + "%";
+
+  } else {
+    document.getElementById("matricPercentage").value = "";
+  }
+}
+
+function calculateInter() {
+
+  const total =
+    Number(document.getElementById("interTotal").value);
+
+  const obtained =
+    Number(document.getElementById("interObtained").value);
+
+  if (total > 0 && obtained >= 0 && obtained <= total) {
+
+    document.getElementById("interPercentage").value =
+      ((obtained / total) * 100).toFixed(2) + "%";
+
+  } else {
+    document.getElementById("interPercentage").value = "";
+  }
+}
+
+
+document.getElementById("studentForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  hideMessages();
+
+  const data = {
+
+    name:
+      document.getElementById("name").value.trim(),
+
+    collegeRoll:
+      document.getElementById("collegeRoll").value.trim(),
+
+    matricRoll:
+      document.getElementById("matricRoll").value.trim(),
+
+    matricTotal:
+      document.getElementById("matricTotal").value,
+
+    matricObtained:
+      document.getElementById("matricObtained").value,
+
+    interRoll:
+      document.getElementById("interRoll").value.trim(),
+
+    interTotal:
+      document.getElementById("interTotal").value,
+
+    interObtained:
+      document.getElementById("interObtained").value
+  };
+
+  const btn =
+    document.getElementById("submitBtn");
+
+  btn.disabled = true;
+  btn.innerText = "Submitting...";
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      btn.disabled = false;
+      btn.innerText = "Submit Student Record";
+
+      document.getElementById("success").style.display = "block";
+
+      document.getElementById("success").innerText =
+        "Record submitted successfully! Matric: " +
+        result.matricPercentage +
+        "% | Inter: " +
+        result.interPercentage +
+        "%";
+
+      document.getElementById("studentForm").reset();
+
+    })
+
+    .withFailureHandler(function(err) {
+
+      btn.disabled = false;
+      btn.innerText = "Submit Student Record";
+
+      showError(err.message);
+
+    })
+
+    .submitStudent(data);
+
+});
+
+
+function hideMessages() {
+
+  document.getElementById("success").style.display = "none";
+  document.getElementById("error").style.display = "none";
+
+}
+
+
+function showError(message) {
+
+  const box =
+    document.getElementById("error");
+
+  box.innerText = message;
+  box.style.display = "block";
+
+}
+
+
+function showLogin() {
+
+  document.getElementById("loginCard").style.display = "block";
+
+  window.scrollTo({
+    top: document.getElementById("loginCard").offsetTop,
+    behavior: "smooth"
+  });
+
+}
+
+
+function loginAdmin() {
+
+  const password =
+    document.getElementById("adminPassword").value;
+
+  google.script.run
+
+    .withSuccessHandler(function(ok) {
+
+      if (!ok) {
+
+        const error =
+          document.getElementById("loginError");
+
+        error.innerText = "Incorrect password.";
+        error.style.display = "block";
+
+        return;
+      }
+
+      adminPassword = password;
+
+      document.getElementById("loginCard").style.display = "none";
+      document.getElementById("adminButtonCard").style.display = "none";
+      document.getElementById("studentCard").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+
+      loadStudents();
+
+    })
+
+    .withFailureHandler(function(err) {
+
+      alert(err.message);
+
+    })
+
+    .adminLogin(password);
+
+}
+
+
+function loadStudents() {
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+
+      students = data || [];
+
+      document.getElementById("totalStudents").innerText =
+        students.length;
+
+      renderStudents(students);
+
+    })
+
+    .withFailureHandler(function(err) {
+
+      alert(err.message);
+
+    })
+
+    .getStudents(adminPassword);
+
+}
+
+
+function renderStudents(data) {
+
+  const tbody =
+    document.getElementById("studentTable");
+
+  tbody.innerHTML = "";
+
+  data.forEach(function(student) {
+
+    const row =
+      document.createElement("tr");
+
+    row.innerHTML = `
+
+      <td>${escapeHtml(student.date)}</td>
+
+      <td>${escapeHtml(student.name)}</td>
+
+      <td>${escapeHtml(student.collegeRoll)}</td>
+
+      <td>${escapeHtml(student.matricRoll)}</td>
+
+      <td>
+        ${student.matricObtained} /
+        ${student.matricTotal}
+      </td>
+
+      <td>
+        ${student.matricPercentage}%
+      </td>
+
+      <td>${escapeHtml(student.interRoll)}</td>
+
+      <td>
+        ${student.interObtained} /
+        ${student.interTotal}
+      </td>
+
+      <td>
+        ${student.interPercentage}%
+      </td>
+
+      <td>
+        <button class="danger"
+          onclick="deleteStudent('${escapeJs(student.collegeRoll)}')">
+          Delete
+        </button>
+      </td>
+
+    `;
+
+    tbody.appendChild(row);
+
+  });
+
+}
+
+
+function filterStudents() {
+
+  const query =
+    document.getElementById("search")
+      .value
+      .toLowerCase()
+      .trim();
+
+  const filtered =
+    students.filter(function(student) {
+
+      return (
+
+        String(student.name)
+          .toLowerCase()
+          .includes(query)
+
+        ||
+
+        String(student.collegeRoll)
+          .toLowerCase()
+          .includes(query)
+
+        ||
+
+        String(student.matricRoll)
+          .toLowerCase()
+          .includes(query)
+
+        ||
+
+        String(student.interRoll)
+          .toLowerCase()
+          .includes(query)
+
+      );
+
+    });
+
+  renderStudents(filtered);
+
+}
+
+
+function deleteStudent(roll) {
+
+  if (!confirm(
+    "Are you sure you want to delete this student record?"
+  )) {
+    return;
+  }
+
+  google.script.run
+
+    .withSuccessHandler(function() {
+
+      loadStudents();
+
+    })
+
+    .withFailureHandler(function(err) {
+
+      alert(err.message);
+
+    })
+
+    .deleteStudent(adminPassword, roll);
+
+}
+
+
+function downloadCSV() {
+
+  google.script.run
+
+    .withSuccessHandler(function(csv) {
+
+      const blob =
+        new Blob([csv], {
+          type: "text/csv;charset=utf-8;"
+        });
+
+      const url =
+        URL.createObjectURL(blob);
+
+      const a =
+        document.createElement("a");
+
+      a.href = url;
+
+      a.download =
+        "college-student-records.csv";
+
+      a.click();
+
+      URL.revokeObjectURL(url);
+
+    })
+
+    .withFailureHandler(function(err) {
+
+      alert(err.message);
+
+    })
+
+    .getCsv(adminPassword);
+
+}
+
+
+function logoutAdmin() {
+
+  adminPassword = "";
+  students = [];
+
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("adminButtonCard").style.display = "block";
+  document.getElementById("studentCard").style.display = "block";
+  document.getElementById("adminPassword").value = "";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+function escapeHtml(value) {
+
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+
+}
+
+
+function escapeJs(value) {
+
+  return String(value ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/'/g, "\\'");
+
+}
+
+</script>
+
+</body>
+          </html>
