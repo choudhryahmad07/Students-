@@ -2,13 +2,75 @@ const SHEET_NAME = "Students";
 const ADMIN_PASSWORD = "Ahmad@07";
 
 function doGet() {
-  return HtmlService
-    .createHtmlOutputFromFile("Index")
-    .setTitle("Govt. Islamia Graduate College, Gujranwala")
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      success: true,
+      message: "College Student API is running"
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
-function setupSheet() {
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const action = data.action;
+
+    if (action === "submitStudent") {
+      return jsonResponse(submitStudent(data));
+    }
+
+    if (action === "login") {
+      return jsonResponse({
+        success: String(data.password) === ADMIN_PASSWORD
+      });
+    }
+
+    if (action === "getStudents") {
+      if (String(data.password) !== ADMIN_PASSWORD) {
+        throw new Error("Incorrect admin password.");
+      }
+
+      return jsonResponse({
+        success: true,
+        students: getStudents()
+      });
+    }
+
+    if (action === "deleteStudent") {
+      if (String(data.password) !== ADMIN_PASSWORD) {
+        throw new Error("Incorrect admin password.");
+      }
+
+      deleteStudent(data.collegeRoll);
+
+      return jsonResponse({
+        success: true
+      });
+    }
+
+    if (action === "getCsv") {
+      if (String(data.password) !== ADMIN_PASSWORD) {
+        throw new Error("Incorrect admin password.");
+      }
+
+      return jsonResponse({
+        success: true,
+        csv: getCsv()
+      });
+    }
+
+    throw new Error("Invalid action.");
+
+  } catch (error) {
+    return jsonResponse({
+      success: false,
+      error: error.message
+    });
+  }
+}
+
+
+function getSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
 
@@ -35,15 +97,13 @@ function setupSheet() {
     sheet.setFrozenRows(1);
   }
 
-  return true;
+  return sheet;
 }
 
-function submitStudent(data) {
-  setupSheet();
 
-  const sheet = SpreadsheetApp
-    .getActiveSpreadsheet()
-    .getSheetByName(SHEET_NAME);
+function submitStudent(data) {
+
+  const sheet = getSheet();
 
   const name = String(data.name || "").trim();
   const collegeRoll = String(data.collegeRoll || "").trim();
@@ -78,17 +138,16 @@ function submitStudent(data) {
     throw new Error("Inter marks are not valid.");
   }
 
-  // Duplicate college roll number check
   const lastRow = sheet.getLastRow();
 
   if (lastRow > 1) {
-    const existingRolls = sheet
+    const rolls = sheet
       .getRange(2, 3, lastRow - 1, 1)
       .getValues()
       .flat()
       .map(String);
 
-    if (existingRolls.includes(collegeRoll)) {
+    if (rolls.includes(collegeRoll)) {
       throw new Error(
         "This College Roll Number has already been submitted."
       );
@@ -117,26 +176,15 @@ function submitStudent(data) {
 
   return {
     success: true,
-    matricPercentage: matricPercentage,
-    interPercentage: interPercentage
+    matricPercentage,
+    interPercentage
   };
 }
 
-function adminLogin(password) {
-  return String(password) === ADMIN_PASSWORD;
-}
 
-function getStudents(password) {
-  if (!adminLogin(password)) {
-    throw new Error("Incorrect admin password.");
-  }
+function getStudents() {
 
-  setupSheet();
-
-  const sheet = SpreadsheetApp
-    .getActiveSpreadsheet()
-    .getSheetByName(SHEET_NAME);
-
+  const sheet = getSheet();
   const lastRow = sheet.getLastRow();
 
   if (lastRow <= 1) {
@@ -147,39 +195,32 @@ function getStudents(password) {
     .getRange(2, 1, lastRow - 1, 11)
     .getValues();
 
-  return values.map(function(row) {
-    return {
-      date: row[0] instanceof Date
-        ? Utilities.formatDate(
-            row[0],
-            Session.getScriptTimeZone(),
-            "dd-MM-yyyy HH:mm"
-          )
-        : String(row[0]),
+  return values.map(row => ({
+    date: row[0] instanceof Date
+      ? Utilities.formatDate(
+          row[0],
+          Session.getScriptTimeZone(),
+          "dd-MM-yyyy HH:mm"
+        )
+      : String(row[0]),
 
-      name: row[1],
-      collegeRoll: row[2],
-      matricRoll: row[3],
-      matricTotal: row[4],
-      matricObtained: row[5],
-      matricPercentage: row[6],
-      interRoll: row[7],
-      interTotal: row[8],
-      interObtained: row[9],
-      interPercentage: row[10]
-    };
-  });
+    name: row[1],
+    collegeRoll: row[2],
+    matricRoll: row[3],
+    matricTotal: row[4],
+    matricObtained: row[5],
+    matricPercentage: row[6],
+    interRoll: row[7],
+    interTotal: row[8],
+    interObtained: row[9],
+    interPercentage: row[10]
+  }));
 }
 
-function deleteStudent(password, collegeRoll) {
-  if (!adminLogin(password)) {
-    throw new Error("Incorrect admin password.");
-  }
 
-  const sheet = SpreadsheetApp
-    .getActiveSpreadsheet()
-    .getSheetByName(SHEET_NAME);
+function deleteStudent(collegeRoll) {
 
+  const sheet = getSheet();
   const lastRow = sheet.getLastRow();
 
   if (lastRow <= 1) {
@@ -191,30 +232,25 @@ function deleteStudent(password, collegeRoll) {
     .getValues();
 
   for (let i = 0; i < rolls.length; i++) {
+
     if (String(rolls[i][0]) === String(collegeRoll)) {
       sheet.deleteRow(i + 2);
-      return true;
+      return;
     }
   }
 
   throw new Error("Student record not found.");
 }
 
-function getCsv(password) {
-  if (!adminLogin(password)) {
-    throw new Error("Incorrect admin password.");
-  }
 
-  setupSheet();
+function getCsv() {
 
-  const sheet = SpreadsheetApp
-    .getActiveSpreadsheet()
-    .getSheetByName(SHEET_NAME);
-
+  const sheet = getSheet();
   const data = sheet.getDataRange().getValues();
 
-  return data.map(function(row) {
-    return row.map(function(cell) {
+  return data.map(row =>
+    row.map(cell => {
+
       let value = cell instanceof Date
         ? Utilities.formatDate(
             cell,
@@ -223,9 +259,16 @@ function getCsv(password) {
           )
         : String(cell);
 
-      value = value.replace(/"/g, '""');
+      return '"' + value.replace(/"/g, '""') + '"';
 
-      return '"' + value + '"';
-    }).join(",");
-  }).join("\n");
+    }).join(",")
+  ).join("\n");
+}
+
+
+function jsonResponse(data) {
+
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
 }
